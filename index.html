@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energia Solar Inteligente</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Typed.js (Efeito de Máquina de Escrever) -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <!-- Configuração do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'suno-yellow': '#FB6415', // Laranja/Amarelo da marca
+                        'suno-dark': '#111111',
+                    },
+                    animation: {
+                        'shine-pulse': 'shine 14s infinite linear',
+                    },
+                    keyframes: {
+                        shine: {
+                            '0%': { 'background-position': '0% 0%' },
+                            '50%': { 'background-position': '100% 100%' },
+                            '100%': { 'background-position': '0% 0%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Efeito de borda brilhante do botão */
+        .shine-border-wrapper {
+            position: relative;
+            background: #111;
+            border-radius: 9999px;
+            padding: 2px;
+            overflow: hidden;
+            display: inline-flex;
+        }
+        .shine-border-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(from 0deg, transparent 70%, #FB6415 80%, transparent 100%);
+            animation: spin 3s linear infinite;
+        }
+        .shine-border-content {
+            position: relative;
+            background: #111;
+            border-radius: 9999px;
+            z-index: 1;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Ocultar scrollbar mas permitir scroll */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #FB6415; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-white text-suno-dark antialiased selection:bg-suno-yellow selection:text-white">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i data-lucide="sun" class="w-8 h-8 text-suno-yellow"></i>
+                <span class="text-xl font-black tracking-tight">Suno<span class="text-suno-yellow">.</span></span>
+            </div>
+            <nav class="hidden md:flex gap-8 font-medium text-sm text-gray-600">
+                <a href="#como-funciona" class="hover:text-suno-yellow transition-colors">Como Funciona</a>
+                <a href="#impacto" class="hover:text-suno-yellow transition-colors">Impacto</a>
+                <a href="#faq" class="hover:text-suno-yellow transition-colors">Dúvidas</a>
+            </nav>
+            <a href="https://wa.me/5585999999999" target="_blank" class="bg-suno-yellow text-white px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-orange-600 transition-all shadow-lg shadow-suno-yellow/30">
+                Falar com Consultor
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center bg-[#050505] overflow-hidden pt-20">
+        <!-- Canvas Background -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full opacity-50"></canvas>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 text-gray-300 font-medium text-sm mb-8 border border-white/10 backdrop-blur-sm">
+                <i data-lucide="zap" class="w-4 h-4 text-suno-yellow"></i>
+                <span>O futuro da energia chegou</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-black text-white tracking-tight mb-6 leading-tight">
+                Energia Solar <br/>
+                <span class="text-suno-yellow" id="typed-text"></span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-light">
+                Reduza sua conta de luz em até 95% com um sistema inteligente, sustentável e feito sob medida para sua casa ou empresa.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://wa.me/5585999999999" class="shine-border-wrapper group">
+                    <div class="shine-border-content px-8 py-4 flex items-center gap-2 text-white font-semibold transition-all group-hover:bg-black">
+                        Simular Economia Agora
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACTO GLOBAL SECTION -->
+    <section id="impacto" class="relative overflow-hidden bg-black py-24 lg:py-32">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-suno-yellow/10 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Text Content -->
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 text-gray-300 font-medium text-sm mb-8 border border-white/10 backdrop-blur-sm">
+                        <i data-lucide="globe-2" class="w-4 h-4 text-suno-yellow"></i>
+                        <span>Impacto Global</span>
+                    </div>
+                    
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6 leading-[1.1]">
+                        Ao redor do mundo, <br class="hidden sm:block" />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-suno-yellow to-orange-400">ajudando pessoas.</span>
+                    </h2>
+                    
+                    <p class="text-lg sm:text-xl text-gray-400 mb-10 leading-relaxed font-light">
+                        Nossa tecnologia de energia solar já está transformando milhares de vidas e negócios, reduzindo custos de forma inteligente e promovendo um futuro sustentável em escala global. Junte-se à revolução energética.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <i data-lucide="users" class="w-5 h-5 text-suno-yellow"></i>
+                                <span class="text-3xl font-bold text-white">+10k</span>
+                            </div>
+                            <p class="text-sm text-gray-500 font-medium">Famílias Impactadas</p>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-suno-yellow"></i>
+                                <span class="text-3xl font-bold text-white">95%</span>
+                            </div>
+                            <p class="text-sm text-gray-500 font-medium">Economia Média</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Globe Visual -->
+                <div class="relative w-full aspect-square max-w-[600px] mx-auto lg:ml-auto flex items-center justify-center">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-suno-yellow/5 to-transparent rounded-full blur-3xl -z-10"></div>
+                    <canvas id="globe-canvas" class="w-full h-full opacity-0 transition-opacity duration-1000"></canvas>
+                    <div class="pointer-events-none absolute inset-0 h-full bg-[radial-gradient(circle_at_50%_100%,rgba(0,0,0,0.8),rgba(0,0,0,0)_60%)]"></div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="relative overflow-hidden bg-white py-24 lg:py-32 border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-suno-yellow rounded-full mb-8 shadow-2xl shadow-suno-yellow/20">
+                <i data-lucide="zap" class="w-10 h-10 text-white"></i>
+            </div>
+            
+            <h2 class="text-4xl lg:text-6xl font-black mb-8 tracking-tight text-suno-dark">
+                Descubra agora quanto você pode <span class="text-suno-yellow">economizar.</span>
+            </h2>
+            
+            <p class="text-xl text-gray-600 mb-12 leading-relaxed font-medium max-w-2xl mx-auto">
+                Fale com um de nossos especialistas no WhatsApp e receba uma simulação gratuita e sem compromisso em poucos minutos.
+            </p>
+            
+            <a href="https://wa.me/5585999999999" class="inline-flex items-center justify-center gap-2 bg-suno-dark text-white px-12 py-5 rounded-full text-xl font-bold hover:bg-black transition-all shadow-xl hover:scale-105">
+                Falar no WhatsApp
+                <i data-lucide="message-circle" class="w-6 h-6"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050505] text-gray-400 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-2 mb-6">
+                <i data-lucide="sun" class="w-6 h-6 text-suno-yellow"></i>
+                <span class="text-xl font-black text-white tracking-tight">Suno<span class="text-suno-yellow">.</span></span>
+            </div>
+            <p class="text-sm">© 2026 Suno Energia Solar. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP STICKY -->
+    <a href="https://wa.me/5585999999999" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50 flex items-center justify-center">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Inicializar Ícones Lucide
+        lucide.createIcons();
+
+        // 2. Inicializar Efeito de Digitação (Typed.js)
+        new Typed('#typed-text', {
+            strings: ['Inteligente.', 'Sustentável.', 'Econômica.', 'Para Você.'],
+            typeSpeed: 80,
+            backSpeed: 40,
+            backDelay: 1500,
+            loop: true,
+            showCursor: true,
+            cursorChar: '|'
+        });
+
+        // 3. Animação de Fundo do Hero (Canvas Lines)
+        const heroCanvas = document.getElementById('hero-canvas');
+        const ctx = heroCanvas.getContext('2d');
+        let width, height;
+        let lines = [];
+        let pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        
+        const config = {
+            friction: 0.5,
+            trails: 40,
+            size: 40,
+            dampening: 0.025,
+            tension: 0.98
+        };
+
+        class Node {
+            constructor() {
+                this.x = 0; this.y = 0;
+                this.vx = 0; this.vy = 0;
+            }
+        }
+
+        class Line {
+            constructor(spring) {
+                this.spring = spring + 0.1 * Math.random() - 0.05;
+                this.friction = config.friction + 0.01 * Math.random() - 0.005;
+                this.nodes = [];
+                for (let i = 0; i < config.size; i++) {
+                    let node = new Node();
+                    node.x = pos.x;
+                    node.y = pos.y;
+                    this.nodes.push(node);
+                }
+            }
+            update() {
+                let spring = this.spring;
+                let node = this.nodes[0];
+                node.vx += (pos.x - node.x) * spring;
+                node.vy += (pos.y - node.y) * spring;
+                
+                for (let i = 0; i < this.nodes.length; i++) {
+                    node = this.nodes[i];
+                    if (i > 0) {
+                        let prev = this.nodes[i - 1];
+                        node.vx += (prev.x - node.x) * spring;
+                        node.vy += (prev.y - node.y) * spring;
+                        node.vx += prev.vx * config.dampening;
+                        node.vy += prev.vy * config.dampening;
+                    }
+                    node.vx *= this.friction;
+                    node.vy *= this.friction;
+                    node.x += node.vx;
+                    node.y += node.vy;
+                    spring *= config.tension;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(this.nodes[0].x, this.nodes[0].y);
+                let i;
+                for (i = 1; i < this.nodes.length - 2; i++) {
+                    let a = this.nodes[i];
+                    let b = this.nodes[i + 1];
+                    let midX = 0.5 * (a.x + b.x);
+                    let midY = 0.5 * (a.y + b.y);
+                    ctx.quadraticCurveTo(a.x, a.y, midX, midY);
+                }
+                let a = this.nodes[i];
+                let b = this.nodes[i + 1];
+                if(a && b) ctx.quadraticCurveTo(a.x, a.y, b.x, b.y);
+                ctx.stroke();
+                ctx.closePath();
+            }
+        }
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            heroCanvas.width = width;
+            heroCanvas.height = height;
+        }
+
+        function initHeroCanvas() {
+            resize();
+            window.addEventListener('resize', resize);
+            document.addEventListener('mousemove', (e) => {
+                pos.x = e.clientX;
+                pos.y = e.clientY;
+            });
+            document.addEventListener('touchmove', (e) => {
+                pos.x = e.touches[0].clientX;
+                pos.y = e.touches[0].clientY;
+            });
+
+            for (let i = 0; i < config.trails; i++) {
+                lines.push(new Line(0.45 + (i / config.trails) * 0.025));
+            }
+            renderHero();
+        }
+
+        function renderHero() {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.clearRect(0, 0, width, height);
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.strokeStyle = 'hsla(45, 100%, 50%, 0.03)'; // Amarelo/Laranja sutil
+            ctx.lineWidth = 8;
+
+            for (let i = 0; i < lines.length; i++) {
+                lines[i].update();
+                lines[i].draw();
+            }
+            requestAnimationFrame(renderHero);
+        }
+        initHeroCanvas();
+    </script>
+
+    <!-- 4. Inicializar Globo 3D (Cobe) via ES Modules -->
+    <script type="module">
+        import createGlobe from 'https://cdn.skypack.dev/cobe';
+
+        let phi = 0;
+        const canvas = document.getElementById("globe-canvas");
+        
+        // Mostrar canvas suavemente
+        setTimeout(() => { canvas.style.opacity = '1'; }, 500);
+
+        const globe = createGlobe(canvas, {
+            devicePixelRatio: 2,
+            width: 800,
+            height: 800,
+            phi: 0,
+            theta: 0.3,
+            dark: 1, // Fundo escuro
+            diffuse: 0.4,
+            mapSamples: 16000,
+            mapBrightness: 1.2,
+            baseColor: [0.1, 0.1, 0.1],
+            markerColor: [251 / 255, 100 / 255, 21 / 255], // Laranja Suno
+            glowColor: [0.1, 0.1, 0.1],
+            markers: [
+                { location: [-23.5505, -46.6333], size: 0.1 }, // São Paulo
+                { location: [40.7128, -74.0060], size: 0.1 },  // NY
+                { location: [51.5074, -0.1278], size: 0.08 },  // Londres
+                { location: [35.6762, 139.6503], size: 0.1 },  // Tóquio
+                { location: [-33.8688, 151.2093], size: 0.08 } // Sydney
+            ],
+            onRender: (state) => {
+                // Rotação automática
+                state.phi = phi;
+                phi += 0.003;
+            }
+        });
+    </script>
+</body>
+</html>
